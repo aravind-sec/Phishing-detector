@@ -1,0 +1,6 @@
+.env
+database/users.db
+reports/
+__pycache__/
+*.pyc
+*.pkl

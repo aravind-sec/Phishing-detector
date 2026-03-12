@@ -1,0 +1,13 @@
+# PhishGuard — Dependencies
+
+# Required
+reportlab>=4.0.0       # PDF report generation
+python-dotenv>=1.0.0   # .env file support
+
+# stdlib (no install needed):
+# tkinter, urllib, sqlite3, hashlib, smtplib, json, re, math, os, sys, threading
+
+# Optional — future ML layer:
+# scikit-learn>=1.3.0
+# numpy>=1.24.0
+# pandas>=2.0.0

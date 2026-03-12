@@ -1,3 +1,9 @@
+import os
+import os, sys
+_ROOT = os.path.dirname(os.path.abspath(__file__))
+for _ in range(0): _ROOT = os.path.dirname(_ROOT)
+if _ROOT not in sys.path: sys.path.insert(0, _ROOT)
+
 """
 Heuristic-based phishing URL analysis.
 No API keys needed — pure rule engine.

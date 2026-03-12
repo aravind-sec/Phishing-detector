@@ -1,9 +1,13 @@
-import tkinter as tk
-import sys
 import os
+import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# ── Ensure project root is always on sys.path ──────────────────────────────
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+# ───────────────────────────────────────────────────────────────────────────
 
+import tkinter as tk
 from gui.login_window import LoginWindow
 from gui.main_window import PhishGuardApp
 from config.settings import APP_NAME, THEME_BG
