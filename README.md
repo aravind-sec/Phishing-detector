@@ -45,12 +45,11 @@ python main.py
 | ----------------------- | ---------------------------------------- | ------------------ |
 | 🔍 Heuristics           | Rule-based URL analysis                  | ✅ Yes              |
 | 🛡️ VirusTotal          | Threat intelligence and AV engine checks | ❌ API key required |
-| 🌐 Google Safe Browsing | Google's threat intelligence database    | ❌ API key required |
 
 ## Features
 
 * 🔍 Heuristic-based phishing URL detection
-* 🛡️ VirusTotal and Google Safe Browsing integration
+* 🛡️ VirusTotal threat intelligence integration
 * 📊 Risk scoring, confidence analysis, and scan history
 * 📄 Automated security report generation
 * 📧 Gmail-based report delivery
