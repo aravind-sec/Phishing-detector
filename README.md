@@ -11,8 +11,11 @@ Built as a hands-on cybersecurity project to explore **phishing detection, URL a
 ### Requirements
 
 * Python 3.10+
-* No external packages required for core functionality
+* Install the required dependencies:
 
+```bash
+pip install -r requirements.txt
+```
 ### Run
 
 ```bash
