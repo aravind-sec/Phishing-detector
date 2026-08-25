@@ -1,6 +1,23 @@
-.env
-database/users.db
-reports/
+# Virtual environment
+venv/
+env/
+
+# Python cache
 __pycache__/
 *.pyc
-*.pkl
+*.pyo
+
+# Database
+database/*.db
+
+# Generated reports
+reports/*
+
+# API keys and secrets
+.env
+
+# IDE
+.vscode/
+.idea/
+aravind_git.txt
+aravind_git.txt.pub

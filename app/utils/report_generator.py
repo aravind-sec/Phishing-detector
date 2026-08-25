@@ -50,7 +50,6 @@ def generate_report(url, result, username):
     details    = result.get("details", {})
     vt         = result.get("apis", {}).get("virustotal", {})
     gsb        = result.get("apis", {}).get("google_safe_browsing", {})
-    op         = result.get("apis", {}).get("openphish", {})
     vc         = _verdict_color(verdict)
 
     from reportlab.platypus import SimpleDocTemplate
@@ -152,15 +151,6 @@ def generate_report(url, result, username):
 
     # API Results
     story.append(Paragraph("EXTERNAL API RESULTS", s_section))
-
-    # OpenPhish row
-    if op.get("flagged"):
-        op_text = op.get("summary", "Found in phishing feed"); op_c = DANGER
-    elif op.get("available"):
-        op_text = op.get("summary", "Not in feed"); op_c = ACCENT
-    else:
-        op_text = op.get("reason", "Unavailable"); op_c = MUTED
-
     if vt.get("error"):
         vt_text = f"Error: {vt.get('error')}"
         vt_c    = WARNING
@@ -175,17 +165,15 @@ def generate_report(url, result, username):
         vt_c    = MUTED
 
     api_t = Table([
-        [Paragraph("OpenPhish",  ParagraphStyle("ok", fontName="Courier", fontSize=8, textColor=MUTED)),
-         Paragraph(op_text,      ParagraphStyle("ov", fontName="Courier", fontSize=8, textColor=op_c))],
-        [Paragraph("VirusTotal", ParagraphStyle("vk", fontName="Courier", fontSize=8, textColor=MUTED)),
-         Paragraph(vt_text,      ParagraphStyle("vv", fontName="Courier", fontSize=8, textColor=vt_c))],
-        [Paragraph("Google SB",  ParagraphStyle("gk", fontName="Courier", fontSize=8, textColor=MUTED)),
-         Paragraph("Disabled",   ParagraphStyle("gv", fontName="Courier", fontSize=8, textColor=MUTED))],
+        [Paragraph("VirusTotal", ParagraphStyle("k", fontName="Courier", fontSize=8, textColor=MUTED)),
+         Paragraph(vt_text,      ParagraphStyle("v", fontName="Courier", fontSize=8, textColor=vt_c))],
+        [Paragraph("Google SB",  ParagraphStyle("k", fontName="Courier", fontSize=8, textColor=MUTED)),
+         Paragraph("Disabled",   ParagraphStyle("v", fontName="Courier", fontSize=8, textColor=MUTED))],
     ], colWidths=["40%","60%"])
     api_t.setStyle(TableStyle([
         ("BACKGROUND",   (0,0),(-1,-1), CARD),
         ("BOX",          (0,0),(-1,-1), 0.5, BORDER),
-        ("LINEBELOW",    (0,0),(-1,-2), 0.3, BORDER),
+        ("LINEBELOW",    (0,0),(1, 0),  0.3, BORDER),
         ("TOPPADDING",   (0,0),(-1,-1), 6),
         ("BOTTOMPADDING",(0,0),(-1,-1), 6),
         ("LEFTPADDING",  (0,0),(-1,-1), 10),

@@ -26,15 +26,15 @@ class PhishGuardApp:
 
     def _build(self):
         self.root.title(f"{APP_NAME} — {self.user['username']}")
-        self.root.geometry("900x760")
+        self.root.geometry("900x680")
         self.root.configure(bg=THEME_BG)
         self.root.minsize(800, 600)
 
         # Center window
         self.root.update_idletasks()
         x = (self.root.winfo_screenwidth() - 900) // 2
-        y = (self.root.winfo_screenheight() - 760) // 2
-        self.root.geometry(f"900x760+{x}+{y}")
+        y = (self.root.winfo_screenheight() - 680) // 2
+        self.root.geometry(f"900x680+{x}+{y}")
 
         self._build_topbar()
         self._build_main()
@@ -98,9 +98,9 @@ class PhishGuardApp:
         toggle_row = tk.Frame(inner, bg=THEME_CARD)
         toggle_row.pack(fill="x", pady=(8, 0))
         self.use_apis_var = tk.BooleanVar(value=True)
-        tk.Checkbutton(toggle_row, text="Use external APIs (VirusTotal + OpenPhish)",
-                       variable=self.use_apis_var, font=("Courier", 10),
-                       bg=THEME_CARD, fg="#bbb", activebackground=THEME_CARD,
+        tk.Checkbutton(toggle_row, text="Use external APIs (VirusTotal + Google Safe Browsing)",
+                       variable=self.use_apis_var, font=("Courier", 8),
+                       bg=THEME_CARD, fg="#555", activebackground=THEME_CARD,
                        selectcolor=THEME_BG).pack(side="left")
 
         # ── Result section ──
@@ -163,8 +163,8 @@ class PhishGuardApp:
                                 highlightbackground=THEME_BORDER)
         details_card.pack(fill="x", pady=(0, 12))
 
-        tk.Label(details_card, text="URL DETAILS", font=("Courier", 10, "bold"),
-                 bg=THEME_CARD, fg=THEME_ACCENT).pack(anchor="w", padx=20, pady=(14, 6))
+        tk.Label(details_card, text="URL DETAILS", font=("Courier", 9, "bold"),
+                 bg=THEME_CARD, fg="#555").pack(anchor="w", padx=20, pady=(14, 6))
 
         self.details_frame = tk.Frame(details_card, bg=THEME_CARD)
         self.details_frame.pack(fill="x", padx=20, pady=(0, 14))
@@ -181,19 +181,15 @@ class PhishGuardApp:
                             highlightbackground=THEME_BORDER)
         api_card.pack(fill="x", pady=(0, 12))
 
-        tk.Label(api_card, text="API CHECKS", font=("Courier", 10, "bold"),
-                 bg=THEME_CARD, fg=THEME_ACCENT).pack(anchor="w", padx=20, pady=(14, 6))
-
-        self.op_label = tk.Label(api_card, text="OpenPhish: Not checked",
-                                 font=("Courier", 9), bg=THEME_CARD, fg="#c9d1d9")
-        self.op_label.pack(anchor="w", padx=20, pady=(0, 4))
+        tk.Label(api_card, text="API CHECKS", font=("Courier", 9, "bold"),
+                 bg=THEME_CARD, fg="#555").pack(anchor="w", padx=20, pady=(14, 6))
 
         self.vt_label = tk.Label(api_card, text="VirusTotal: Not checked",
-                                 font=("Courier", 9), bg=THEME_CARD, fg="#c9d1d9")
+                                 font=("Courier", 8), bg=THEME_CARD, fg="#444")
         self.vt_label.pack(anchor="w", padx=20, pady=(0, 4))
 
         self.gsb_label = tk.Label(api_card, text="Google SB: Disabled",
-                                  font=("Courier", 9), bg=THEME_CARD, fg="#8b949e")
+                                  font=("Courier", 8), bg=THEME_CARD, fg="#333")
         self.gsb_label.pack(anchor="w", padx=20, pady=(0, 14))
 
         # Actions card
@@ -202,22 +198,22 @@ class PhishGuardApp:
         actions_card.pack(fill="x")
 
         tk.Label(actions_card, text="ACTIONS", font=("Courier", 9, "bold"),
-                 bg=THEME_CARD, fg="#555").pack(anchor="w", padx=20, pady=(10, 6))
+                 bg=THEME_CARD, fg="#555").pack(anchor="w", padx=20, pady=(14, 10))
 
         btn_frame = tk.Frame(actions_card, bg=THEME_CARD)
-        btn_frame.pack(fill="x", padx=20, pady=(0, 6))
+        btn_frame.pack(fill="x", padx=20, pady=(0, 16))
 
         self.report_btn = tk.Button(btn_frame, text="Generate Report",
                                     font=("Courier", 9), bg=THEME_BORDER, fg=THEME_TEXT,
                                     relief="flat", cursor="hand2",
                                     command=self._generate_report, state="disabled")
-        self.report_btn.pack(side="left", expand=True, fill="x", ipady=8, padx=(0,6))
+        self.report_btn.pack(fill="x", ipady=8, pady=(0, 8))
 
         self.email_btn = tk.Button(btn_frame, text="Email Report",
                                    font=("Courier", 9), bg=THEME_BORDER, fg=THEME_TEXT,
                                    relief="flat", cursor="hand2",
                                    command=self._email_report, state="disabled")
-        self.email_btn.pack(side="right", expand=True, fill="x", ipady=8)
+        self.email_btn.pack(fill="x", ipady=8)
 
         self.status_bar = tk.Label(self.root, text=f"Ready · {APP_NAME} v{APP_VERSION}",
                                    font=("Courier", 8), bg=THEME_CARD, fg="#444",
@@ -229,11 +225,10 @@ class PhishGuardApp:
             self.detail_rows = {}
         row = tk.Frame(self.details_frame, bg=THEME_CARD)
         row.pack(fill="x", pady=2)
-        tk.Label(row, text=label, font=("Courier", 9, "bold"), bg=THEME_CARD,
-                 fg="#9aa0a6", width=10, anchor="w").pack(side="left")
-
-        val_label = tk.Label(row, text=value, font=("Courier", 9),
-                             bg=THEME_CARD, fg="#e6e6e6", anchor="w")
+        tk.Label(row, text=label, font=("Courier", 8), bg=THEME_CARD,
+                 fg="#555", width=10, anchor="w").pack(side="left")
+        val_label = tk.Label(row, text=value, font=("Courier", 8),
+                             bg=THEME_CARD, fg=THEME_TEXT, anchor="w")
         val_label.pack(side="left", fill="x", expand=True)
         self.detail_rows[label] = val_label
 
@@ -251,7 +246,7 @@ class PhishGuardApp:
         self.flags_listbox.insert("end", "  Scanning...")
         self.progress.pack(pady=(10, 0))
         self.progress.start(10)
-        self.status_bar.config(text=f"Scanning: {url[:60]}...")
+        self.status_bar.config(text=f"Scanning: {url}")
         self.report_btn.config(state="disabled")
         self.email_btn.config(state="disabled")
 
@@ -318,20 +313,6 @@ class PhishGuardApp:
         vt = apis.get("virustotal", {})
         gsb = apis.get("google_safe_browsing", {})
 
-        # OpenPhish
-        op = apis.get("openphish", {})
-        if not op.get("available"):
-            op_text  = f"OpenPhish: {op.get('reason', 'Unavailable')}"
-            op_color = "#444"
-        elif op.get("flagged"):
-            op_text  = f"OpenPhish: ⚠ {op.get('summary', 'Found in feed')}"
-            op_color = THEME_DANGER
-        else:
-            op_text  = f"OpenPhish: ✓ {op.get('summary', 'Not in feed')}"
-            op_color = THEME_ACCENT
-        self.op_label.config(text=op_text, fg=op_color)
-
-        # VirusTotal
         if not vt.get("available"):
             vt_text  = f"VirusTotal: {vt.get('reason', 'API key not configured')}"
             vt_color = "#444"
@@ -344,6 +325,7 @@ class PhishGuardApp:
         else:
             vt_text  = f"VirusTotal: ✓ {vt.get('summary', 'Clean')}"
             vt_color = THEME_ACCENT
+
         self.vt_label.config(text=vt_text, fg=vt_color)
         self.gsb_label.config(text="Google SB: Disabled", fg="#333")
 
@@ -424,17 +406,6 @@ class PhishGuardApp:
     # ── LOGOUT ──────────────────────────────────────────────────────────────
     def _logout(self):
         self.root.destroy()
-
-        from gui.login_window import LoginWindow
-        from gui.main_window import PhishGuardApp
-
-        root = tk.Tk()
-
-        def on_login_success(user):
-            root.destroy()
-            app_root = tk.Tk()
-            PhishGuardApp(app_root, user)
-            app_root.mainloop()
-
-        LoginWindow(root, on_login_success)
-        root.mainloop()
+        import subprocess
+        subprocess.Popen([sys.executable, os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), "main.py")])
