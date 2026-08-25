@@ -29,7 +29,6 @@ API integrations are optional but recommended. Edit `config/settings.py`:
 
 ```python
 VIRUSTOTAL_API_KEY = "your_key"
-GOOGLE_SAFE_BROWSING_API_KEY = "your_key"
 SMTP_EMAIL = "your_email@gmail.com"
 SMTP_PASSWORD = "your_app_password"
 ```
@@ -37,8 +36,6 @@ SMTP_PASSWORD = "your_app_password"
 You can also configure the API keys using environment variables:
 
 ```bash
-export VIRUSTOTAL_API_KEY=your_key
-export GSB_API_KEY=your_key
 python main.py
 ```
 
